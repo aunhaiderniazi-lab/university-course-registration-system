@@ -14,12 +14,12 @@ A console-based **University Course Registration System** built in C++11, implem
   - Browse available courses with real-time seat availability and prerequisites
   - Enroll in or drop courses with automated validation
   - View personal schedule, completed courses, and current credit load
-- **Admin Portal** *(Default Password: `admin123`)*
+- **Admin Portal** *(Requires `ADMIN_PASSWORD`; admin disabled when unset; no built-in `admin123`.)*
   - Add new courses with custom credit hours, seat capacities, and prerequisites
   - Mark enrolled courses as completed for individual students (unlocking downstream prerequisites)
   - Audit live course enrollment counts
 - **Enrollment Rule Engine**
-  - Enforces prerequisite chains (e.g., `CS101` → `CS102` → `CS201` → `CS301`)
+  - Enforces prerequisite chains (e.g., `CS101` -> `CS102` -> `CS201` -> `CS301`)
   - Caps semester load at **18 credit hours**
   - Blocks duplicate enrollments, completed course re-enrollment, and over-capacity sections
 - **Persistent File Storage**
@@ -44,12 +44,54 @@ A console-based **University Course Registration System** built in C++11, implem
 
 ## Build & Run
 
+### macOS / Linux
+
 ```bash
-g++ -std=c++11 reg.cpp -o reg
+git clone https://github.com/aunhaiderniazi-lab/university-course-registration-system.git
+cd university-course-registration-system
+
+g++ -std=c++11 -Wall -Wextra reg.cpp -o reg
 ./reg
 ```
 
-*(On Windows PowerShell or Command Prompt, run `reg.exe` after compiling.)*
+### Windows PowerShell
+
+```powershell
+git clone https://github.com/aunhaiderniazi-lab/university-course-registration-system.git
+Set-Location .\university-course-registration-system
+
+g++ -std=c++11 -Wall -Wextra reg.cpp -o reg.exe
+& .\reg.exe
+```
+
+### Windows cmd
+
+```bat
+git clone https://github.com/aunhaiderniazi-lab/university-course-registration-system.git
+cd university-course-registration-system
+
+g++ -std=c++11 -Wall -Wextra reg.cpp -o reg.exe
+reg.exe
+```
+
+### Admin access
+
+Set `ADMIN_PASSWORD` before launching to enable admin; leave it unset to disable admin.
+
+```powershell
+$env:ADMIN_PASSWORD="choose_a_password"
+& .\reg.exe
+```
+
+```bat
+set ADMIN_PASSWORD=choose_a_password
+reg.exe
+```
+
+```bash
+export ADMIN_PASSWORD="choose_a_password"
+./reg
+```
 
 ---
 
