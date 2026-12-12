@@ -1,48 +1,31 @@
-# University Course Registration System (C++ OOP)
+# University Course Registration System
 
-A console-based **University Course Registration System** built in C++11, implementing real-world academic enrollment rules, role-based access control, and persistent storage.
+A console course registration program in C++11. Students create an account, register or drop courses, and view their schedule. Registration checks prerequisites, seat limits and an 18-credit cap. An admin can add courses and mark them completed. Records are saved to text files, so they are still there after a restart.
 
-**Author:** Aun Haider Niazi  
+**Author:** Aun Haider Niazi
 **Program:** Bachelor of Engineering Technology (Information) — Foundation University (FUSST)
 
----
+## What it does
 
-## Features
+- Main menu: student login, new student, admin, exit
+- Course list with code, name, credits, seats left and prerequisite
+- Register, drop, and view the student's schedule
+- Prerequisites must be completed before a course can be taken
+- Rejects full sections, duplicate registration, already-completed courses and unknown codes
+- Credit load is capped at 18 per student
+- Admin adds courses and marks a registered course as completed
+- Catalog and student records are saved in `courses.txt` and `students.txt`
 
-- **Student Portal**
-  - Create new student accounts with auto-generated IDs (`2001+`)
-  - Browse available courses with real-time seat availability and prerequisites
-  - Enroll in or drop courses with automated validation
-  - View personal schedule, completed courses, and current credit load
-- **Admin Portal** *(Requires `ADMIN_PASSWORD`; admin disabled when unset; no built-in `admin123`.)*
-  - Add new courses with custom credit hours, seat capacities, and prerequisites
-  - Mark enrolled courses as completed for individual students (unlocking downstream prerequisites)
-  - Audit live course enrollment counts
-- **Enrollment Rule Engine**
-  - Enforces prerequisite chains (e.g., `CS101` -> `CS102` -> `CS201` -> `CS301`)
-  - Caps semester load at **18 credit hours**
-  - Blocks duplicate enrollments, completed course re-enrollment, and over-capacity sections
-- **Persistent File Storage**
-  - Automatically loads and saves course catalogs (`courses.txt`) and student records (`students.txt`) across sessions
-- **Input Hardening**
-  - Guards `cin` streams against non-numeric input to prevent infinite menu loops
+## Code layout
 
----
+- `Person` is an abstract base class; `Student` inherits from it and overrides `role()`
+- `Course` holds code, name, credits, seats and prerequisite
+- `University` owns the course and student collections
+- `Student::MAX = 18` is the credit cap
+- Errors are raised as `std::string` exceptions and caught at the menu boundary
+- Persistence uses `ifstream` / `ofstream` with `std::vector`
 
-## OOP Concepts Applied
-
-| Concept | Implementation |
-| :--- | :--- |
-| **Abstract Base Class & Pure Virtual Function** | `Person` class with `virtual string role() const = 0` |
-| **Inheritance & Polymorphism** | `Student` inherits from `Person` and overrides `role()` |
-| **Encapsulation** | Private collections and helper methods inside `University` |
-| **Static Constants** | `Student::MAX = 18` enforcing the credit limit |
-| **Exception Handling** | `try` / `catch` blocks validating business rules on registration, drop, and admin actions |
-| **File I/O & STL** | `ifstream` / `ofstream` persistence backed by `std::vector` and `<algorithm>` |
-
----
-
-## Build & Run
+## Build and run
 
 ### macOS / Linux
 
@@ -76,7 +59,7 @@ reg.exe
 
 ### Admin access
 
-Set `ADMIN_PASSWORD` before launching to enable admin; leave it unset to disable admin.
+Admin is disabled unless `ADMIN_PASSWORD` is set. There is no built-in `admin123` password.
 
 ```powershell
 $env:ADMIN_PASSWORD="choose_a_password"
@@ -93,9 +76,7 @@ export ADMIN_PASSWORD="choose_a_password"
 ./reg
 ```
 
----
-
-## Sample Walkthrough
+## Example session
 
 ```text
 Course Registration System - by Aun Haider Niazi
@@ -124,3 +105,7 @@ MT101   Calculus        3    40/40     none
 Course code: CS102
 Error: Prerequisite needed: CS101
 ```
+
+## Runtime files
+
+`courses.txt` and `students.txt` are created in the current working directory. Delete them to reset the data; the default catalog is seeded again on the next run.
