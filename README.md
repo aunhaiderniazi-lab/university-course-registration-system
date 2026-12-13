@@ -109,3 +109,7 @@ Error: Prerequisite needed: CS101
 ## Runtime files
 
 `courses.txt` and `students.txt` are created in the current working directory. Delete them to reset the data; the default catalog is seeded again on the next run.
+
+## License
+
+MIT License. See [LICENSE](LICENSE).

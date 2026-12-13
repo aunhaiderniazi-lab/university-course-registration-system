@@ -1,0 +1,9 @@
+# build output and runtime data
+reg
+reg.exe
+*.o
+*.obj
+courses.txt
+students.txt
+.DS_Store
+Thumbs.db
