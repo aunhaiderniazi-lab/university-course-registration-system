@@ -5,6 +5,8 @@ A console course registration program in C++11. Students create an account, regi
 **Author:** Aun Haider Niazi
 **Program:** Bachelor of Engineering Technology (Information) — Foundation University (FUSST)
 
+![Main menu](docs/screenshot.png)
+
 ## What it does
 
 - Main menu: student login, new student, admin, exit
